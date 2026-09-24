@@ -1,0 +1,1 @@
+- [ ] Use uploaded Myway logo in header/footer and derive favicon
