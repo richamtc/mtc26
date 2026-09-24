@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import logoAsset from "@/assets/myway-logo.png.asset.json";
 
 const nav = [
   { label: "Home", to: "/" as const },
@@ -11,8 +12,7 @@ const nav = [
 
 export function Brand() {
   return <Link to="/" aria-label="Myway Technical Consultants home" className="flex items-center gap-3">
-    <span className="grid size-10 place-items-center rounded-md bg-primary font-display text-lg font-extrabold text-primary-foreground shadow-brand">M</span>
-    <span className="leading-tight"><span className="block font-display text-base font-bold text-foreground">MYWAY</span><span className="block text-[10px] font-bold uppercase text-secondary">Technical Consultants</span></span>
+    <img src={logoAsset.url} alt="Myway Technical Consultants" className="h-11 w-auto max-w-56 object-contain" />
   </Link>;
 }
 
@@ -36,7 +36,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return <footer className="bg-ink-soft text-primary-foreground">
     <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
-      <div><Brand /><p className="mt-5 max-w-sm text-sm leading-7 text-primary-foreground/70">Delivering the Right Talent, Globally — across India, the UAE, and the Middle East.</p></div>
+      <div className="[&_img]:brightness-0 [&_img]:invert"><Brand /><p className="mt-5 max-w-sm text-sm leading-7 text-primary-foreground/70">Delivering the Right Talent, Globally — across India, the UAE, and the Middle East.</p></div>
       <div><h3 className="text-sm font-bold uppercase text-primary">Explore</h3><div className="mt-4 flex flex-col gap-3 text-sm">{nav.map((item) => <Link key={item.to} to={item.to} className="text-primary-foreground/70 hover:text-primary-foreground">{item.label}</Link>)}</div></div>
       <div><h3 className="text-sm font-bold uppercase text-primary">Connect</h3><div className="mt-4 flex flex-col gap-3 text-sm text-primary-foreground/70"><a href="tel:+917982514551">+91 7982514551</a><a href="tel:+918743863895">+91 8743863895</a><a href="mailto:mywaytechnicals@gmail.com">mywaytechnicals@gmail.com</a></div></div>
     </div>
