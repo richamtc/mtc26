@@ -59,7 +59,7 @@ export async function generateHiringBrief(needs: string): Promise<HiringBrief> {
   const match = text.match(/\{[\s\S]*\}/);
   if (!match) throw new Error("The AI returned an unexpected response. Please try again.");
   const raw = JSON.parse(match[0]) as Partial<HiringBrief>;
-  const s = (v: unknown) => (typeof v === "string" && v.trim() ? v : "Not specified");
+  const s = (v: unknown) => (typeof v === "number" ? String(v) : typeof v === "string" && v.trim() ? v : "Not specified");
   const a = (v: unknown) => (Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 8) : []);
   return {
     recommendedService: s(raw.recommendedService),
