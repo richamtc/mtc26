@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as HiringAssistantRouteImport } from './routes/hiring-assistant'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HiringAssistantRoute = HiringAssistantRouteImport.update({
+  id: '/hiring-assistant',
+  path: '/hiring-assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
   id: '/why-choose-us',
   path: '/why-choose-us',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/hiring-assistant': typeof HiringAssistantRoute
   '/why-choose-us': typeof WhyChooseUsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/hiring-assistant': typeof HiringAssistantRoute
   '/why-choose-us': typeof WhyChooseUsRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,29 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/hiring-assistant': typeof HiringAssistantRoute
   '/why-choose-us': typeof WhyChooseUsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/careers' | '/contact' | '/why-choose-us'
+  fullPaths:
+    '/' | '/careers' | '/contact' | '/hiring-assistant' | '/why-choose-us'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/careers' | '/contact' | '/why-choose-us'
-  id: '__root__' | '/' | '/careers' | '/contact' | '/why-choose-us'
+  to: '/' | '/careers' | '/contact' | '/hiring-assistant' | '/why-choose-us'
+  id:
+    | '__root__'
+    | '/'
+    | '/careers'
+    | '/contact'
+    | '/hiring-assistant'
+    | '/why-choose-us'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
+  HiringAssistantRoute: typeof HiringAssistantRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
 }
 
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hiring-assistant': {
+      id: '/hiring-assistant'
+      path: '/hiring-assistant'
+      fullPath: '/hiring-assistant'
+      preLoaderRoute: typeof HiringAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/why-choose-us': {
       id: '/why-choose-us'
       path: '/why-choose-us'
@@ -106,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
+  HiringAssistantRoute: HiringAssistantRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
 }
 export const routeTree = rootRouteImport
