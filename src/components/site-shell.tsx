@@ -7,6 +7,7 @@ import logoAsset from "@/assets/myway-logo.png.asset.json";
 const nav = [
   { label: "Home", to: "/" as const },
   { label: "Why Choose Us", to: "/why-choose-us" as const },
+  { label: "AI Hiring Assistant", to: "/hiring-assistant" as const },
   { label: "Careers", to: "/careers" as const },
   { label: "Contact", to: "/contact" as const },
 ];
