@@ -3,7 +3,7 @@ import { z } from "zod";
 import { generateHiringBrief } from "./hiring-brief.server";
 
 export const createHiringBrief = createServerFn({ method: "POST" })
-  .inputValidator((data) => z.object({ needs: z.string().trim().min(20).max(3000) }).parse(data))
+  .validator((data) => z.object({ needs: z.string().trim().min(20).max(3000) }).parse(data))
   .handler(async ({ data }) => {
     try {
       return { ok: true as const, brief: await generateHiringBrief(data.needs) };
