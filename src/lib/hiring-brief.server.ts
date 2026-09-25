@@ -26,7 +26,7 @@ keySkills (5-8 strings), responsibilities (4-6 strings), idealCandidate (1-2 sen
 Use "Not specified" for unknown string fields. Keep it concise.`;
 
 export async function generateHiringBrief(needs: string): Promise<HiringBrief> {
-  const apiKey = process.env.LOVABLE_API_KEY;
+  const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("AI is not configured.");
   const provider = createOpenAI({
     baseURL: "https://ai.gateway.lovable.dev/v1",
