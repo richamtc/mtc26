@@ -188,7 +188,7 @@
 }
 
 @utility marquee-track {
-  animation: marquee 26s linear infinite;
+  animation: marquee 150s linear infinite;
 }
 
 @keyframes route-dash { to { stroke-dashoffset: -68; } }
