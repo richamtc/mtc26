@@ -17,9 +17,9 @@ function initials(name: string) {
 
 function LogoTile({ name, i }: { name: string; i: number }) {
   return (
-    <div className="group flex items-center gap-3 rounded-md border border-border bg-card p-3 shadow-soft grayscale transition-all hover:-translate-y-1 hover:grayscale-0">
-      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-md font-display text-sm font-extrabold ${tones[i % 3]}`}>{initials(name)}</span>
-      <span className="text-sm font-semibold leading-tight text-foreground">{name}</span>
+    <div className="group flex h-full items-center gap-3 rounded-md border border-border bg-card p-3 shadow-soft transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-brand">
+      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-md font-display text-sm font-extrabold grayscale transition-all duration-300 group-hover:grayscale-0 ${tones[i % 3]}`}>{initials(name)}</span>
+      <span className="text-sm font-bold leading-tight text-ink-soft transition-colors duration-300 group-hover:text-primary">{name}</span>
     </div>
   );
 }
@@ -39,7 +39,10 @@ export function ClientsSection() {
       <div className="mx-auto mt-14 grid max-w-7xl gap-6 px-5 md:grid-cols-2 lg:px-8">
         {groups.map((g, gi) => (
           <div key={g.industry} className="rounded-lg border border-border bg-card/60 p-6 shadow-soft">
-            <h3 className="font-display text-lg font-bold text-foreground">{g.industry}</h3>
+            <div className="flex items-center gap-3">
+              <span className="h-8 w-1 shrink-0 rounded-full bg-gradient-to-b from-primary to-secondary" />
+              <h3 className="font-display text-lg font-bold text-ink-soft">{g.industry}</h3>
+            </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {g.clients.map((c, ci) => <LogoTile key={c} name={c} i={gi + ci} />)}
             </div>
