@@ -1,3 +1,4 @@
+import { ClientsSection } from "@/components/clients-section";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Banknote, Boxes, BriefcaseBusiness, Building2, Factory, HeartPulse, Laptop, Lightbulb, Plane, SearchCheck, ShieldCheck, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,7 @@ function HomePage() {
 
     <section className="bg-ocean-soft"><div className="mx-auto max-w-7xl px-5 py-24 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionTitle eyebrow="Recruitment services" title="Built for every hiring challenge"/><p className="max-w-md text-sm leading-7 text-muted-foreground">Flexible search and staffing models for focused leadership roles, high-volume teams, and global expansion.</p></div><div className="mt-12 grid gap-4 md:grid-cols-5">{services.map((service, i) => <div key={service} className="min-h-48 rounded-md border border-glass-border bg-glass p-5 shadow-soft backdrop-blur-xl transition-transform hover:-translate-y-1"><span className="text-sm font-bold text-primary">0{i + 1}</span><h3 className="mt-12 text-xl font-bold leading-snug text-foreground">{service}</h3></div>)}</div></div></section>
 
-    <section className="overflow-hidden py-24"><div className="mx-auto max-w-7xl px-5 lg:px-8"><SectionTitle eyebrow="Our clients & hiring partners" title="Trusted across sectors and borders" copy="Supporting startups, SMEs, and multinational companies with dependable recruitment expertise."/></div><div className="mt-12 flex w-max marquee-track gap-4 px-4">{[...partners, ...partners].map(([name, desc], i) => <div key={`${name}-${i}`} className="w-72 shrink-0 rounded-md border border-border bg-card p-6 shadow-soft grayscale transition-all hover:-translate-y-1 hover:grayscale-0"><UsersRound className="text-secondary"/><h3 className="mt-8 font-bold text-foreground">{name}</h3><p className="mt-2 text-sm text-muted-foreground">{desc}</p></div>)}</div></section>
+    <ClientsSection/>
 
     <section className="px-5 pb-24 lg:px-8"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-md bg-ink-soft p-8 text-primary-foreground shadow-soft md:flex-row md:items-center md:p-12"><div><p className="text-sm font-bold uppercase text-primary">Let’s build your team</p><h2 className="mt-3 max-w-2xl text-3xl font-extrabold md:text-4xl">We don’t just fill positions — we build careers and organizations.</h2></div><Button size="lg" variant="hero" asChild><Link to="/contact">Start a conversation <ArrowRight /></Link></Button></div></section>
   </>;
