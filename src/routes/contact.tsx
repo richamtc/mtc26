@@ -23,6 +23,7 @@ function ContactPage() {
       <div><h2 className="text-3xl font-extrabold text-foreground">Contact our team</h2><div className="mt-8 space-y-4"><Contact href="tel:+917982514551" icon={Phone} label="Call us" value="+91 7982514551"/><Contact href="tel:+918743863895" icon={Phone} label="Alternate line" value="+91 8743863895"/><Contact href="mailto:mywaytechnicals@gmail.com" icon={Mail} label="Email us" value="mywaytechnicals@gmail.com"/><Contact icon={MapPin} label="Visit us" value="Delhi, India"/></div><Button className="mt-8" size="lg" variant="hero" asChild><a href="https://wa.me/917982514551" target="_blank" rel="noreferrer"><MessageCircle/>Chat on WhatsApp</a></Button></div>
       <div className="overflow-hidden rounded-md border border-border bg-muted shadow-soft"><iframe title="Map showing Delhi, India" src="https://www.google.com/maps?q=Delhi%2C%20India&output=embed" className="h-[470px] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
     </section>
+    <HiringBriefTool />
   </>;
 }
 
