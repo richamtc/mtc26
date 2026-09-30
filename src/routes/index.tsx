@@ -1,6 +1,6 @@
-import { ClientsSection } from "@/components/clients-section";
+import { IndustryTalentNetworks } from "@/components/industry-talent-networks";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, Banknote, Boxes, BriefcaseBusiness, Building2, Factory, HeartPulse, Laptop, Lightbulb, Plane, SearchCheck, ShieldCheck, UsersRound } from "lucide-react";
+import { ArrowRight, BadgeCheck, BriefcaseBusiness, SearchCheck, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WorldVisual } from "@/components/world-visual";
 
@@ -15,12 +15,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const industries = [
-  [Laptop, "IT & Software"], [Factory, "Manufacturing"], [HeartPulse, "Pharmaceutical"], [Plane, "Aviation"],
-  [Banknote, "BFSI & NBFC"], [Building2, "Building Materials"], [Lightbulb, "Lighting Industry"], [Boxes, "Engineering & Infrastructure"],
-] as const;
 const services = ["Executive Search", "Permanent Hiring", "Contract Staffing", "International Recruitment", "Bulk Hiring Solutions"];
-const partners = [["IT Companies", "Startups to enterprise tech firms"], ["Manufacturing Units", "Skilled workforce for industrial growth"], ["Pharma & Healthcare", "Critical talent across medical sectors"], ["BFSI & NBFC", "Top professionals for finance"], ["Middle East Clients", "UAE & Gulf recruitment support"]];
 
 function SectionTitle({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) {
   return <div className="max-w-2xl"><p className="mb-3 text-sm font-bold uppercase text-primary">{eyebrow}</p><h2 className="text-3xl font-extrabold leading-tight text-foreground md:text-5xl">{title}</h2>{copy && <p className="mt-5 leading-7 text-muted-foreground">{copy}</p>}</div>;
@@ -44,11 +39,9 @@ function HomePage() {
 
     <section className="bg-ink-soft text-primary-foreground"><div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 md:grid-cols-[1fr_1.2fr] lg:px-8"><SectionTitle eyebrow="Our approach" title="The right fit. Without the noise."/><div><p className="text-lg leading-8 text-primary-foreground/75">We provide end-to-end manpower solutions across industries, helping organizations find the right talent efficiently with a strong database and expert screening process.</p><div className="mt-7 grid gap-4 sm:grid-cols-2"><div className="flex gap-3"><SearchCheck className="mt-1 shrink-0 text-primary"/><span>Focused shortlist, aligned to every role</span></div><div className="flex gap-3"><ShieldCheck className="mt-1 shrink-0 text-accent"/><span>Thorough, expert-led candidate screening</span></div></div></div></div></section>
 
-    <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8"><SectionTitle eyebrow="Industry expertise" title="Talent networks built around your world" copy="Domain understanding helps us move faster and introduce people who are ready to make an impact."/><div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border md:grid-cols-4">{industries.map(([Icon, name]) => <div key={name} className="group bg-background p-6 transition-transform hover:-translate-y-1 hover:bg-ocean-soft"><Icon className="size-8 text-secondary transition-colors group-hover:text-primary"/><h3 className="mt-8 text-base font-bold text-foreground">{name}</h3></div>)}</div></section>
+    <IndustryTalentNetworks />
 
     <section className="bg-ocean-soft"><div className="mx-auto max-w-7xl px-5 py-24 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionTitle eyebrow="Recruitment services" title="Built for every hiring challenge"/><p className="max-w-md text-sm leading-7 text-muted-foreground">Flexible search and staffing models for focused leadership roles, high-volume teams, and global expansion.</p></div><div className="mt-12 grid gap-4 md:grid-cols-5">{services.map((service, i) => <div key={service} className="min-h-48 rounded-md border border-glass-border bg-glass p-5 shadow-soft backdrop-blur-xl transition-transform hover:-translate-y-1"><span className="text-sm font-bold text-primary">0{i + 1}</span><h3 className="mt-12 text-xl font-bold leading-snug text-foreground">{service}</h3></div>)}</div></div></section>
-
-    <ClientsSection/>
 
     <section className="px-5 pb-24 lg:px-8"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-md bg-ink-soft p-8 text-primary-foreground shadow-soft md:flex-row md:items-center md:p-12"><div><p className="text-sm font-bold uppercase text-primary">Let’s build your team</p><h2 className="mt-3 max-w-2xl text-3xl font-extrabold md:text-4xl">We don’t just fill positions — we build careers and organizations.</h2></div><Button size="lg" variant="hero" asChild><Link to="/contact">Start a conversation <ArrowRight /></Link></Button></div></section>
   </>;
