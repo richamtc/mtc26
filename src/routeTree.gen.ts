@@ -10,14 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HiringAssistantRouteImport } from './routes/hiring-assistant'
+import { Route as OpeningsRouteImport } from './routes/openings'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
+import { Route as AuthenticatedAdminOpeningsRouteImport } from './routes/_authenticated/admin.openings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -35,54 +48,97 @@ const HiringAssistantRoute = HiringAssistantRouteImport.update({
   path: '/hiring-assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OpeningsRoute = OpeningsRouteImport.update({
+  id: '/openings',
+  path: '/openings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
   id: '/why-choose-us',
   path: '/why-choose-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminOpeningsRoute =
+  AuthenticatedAdminOpeningsRouteImport.update({
+    id: '/admin/openings',
+    path: '/admin/openings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/hiring-assistant': typeof HiringAssistantRoute
+  '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/hiring-assistant': typeof HiringAssistantRoute
+  '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/hiring-assistant': typeof HiringAssistantRoute
+  '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/_authenticated/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/careers' | '/contact' | '/hiring-assistant' | '/why-choose-us'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/careers' | '/contact' | '/hiring-assistant' | '/why-choose-us'
-  id:
-    | '__root__'
     | '/'
+    | '/auth'
     | '/careers'
     | '/contact'
     | '/hiring-assistant'
+    | '/openings'
     | '/why-choose-us'
+    | '/admin/openings'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/auth'
+    | '/careers'
+    | '/contact'
+    | '/hiring-assistant'
+    | '/openings'
+    | '/why-choose-us'
+    | '/admin/openings'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/careers'
+    | '/contact'
+    | '/hiring-assistant'
+    | '/openings'
+    | '/why-choose-us'
+    | '/_authenticated/admin/openings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
   HiringAssistantRoute: typeof HiringAssistantRoute
+  OpeningsRoute: typeof OpeningsRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
 }
 
@@ -93,6 +149,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers': {
@@ -116,6 +186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HiringAssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/openings': {
+      id: '/openings'
+      path: '/openings'
+      fullPath: '/openings'
+      preLoaderRoute: typeof OpeningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/why-choose-us': {
       id: '/why-choose-us'
       path: '/why-choose-us'
@@ -123,14 +200,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhyChooseUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/openings': {
+      id: '/_authenticated/admin/openings'
+      path: '/admin/openings'
+      fullPath: '/admin/openings'
+      preLoaderRoute: typeof AuthenticatedAdminOpeningsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminOpeningsRoute: typeof AuthenticatedAdminOpeningsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminOpeningsRoute: AuthenticatedAdminOpeningsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
   HiringAssistantRoute: HiringAssistantRoute,
+  OpeningsRoute: OpeningsRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
 }
 export const routeTree = rootRouteImport
