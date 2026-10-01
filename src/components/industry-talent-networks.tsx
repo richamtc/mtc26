@@ -93,6 +93,7 @@ const industries: Industry[] = [
 export function IndustryTalentNetworks() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = industries[activeIndex] ?? industries[0];
+  if (!active) return null;
   const ActiveIcon = active.icon;
 
   return (
@@ -104,8 +105,8 @@ export function IndustryTalentNetworks() {
       </div>
 
       <div className="mt-12 grid overflow-hidden rounded-md border border-border bg-card shadow-soft lg:grid-cols-[20rem_1fr]">
-        <div className="border-b border-border bg-ocean-soft p-3 lg:border-b-0 lg:border-r">
-          <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible" role="tablist" aria-label="Industries">
+        <div className="min-w-0 border-b border-border bg-ocean-soft p-3 lg:border-b-0 lg:border-r">
+          <div className="flex w-full max-w-full gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible" role="tablist" aria-label="Industries">
             {industries.map((industry, index) => {
               const Icon = industry.icon;
               const selected = index === activeIndex;
@@ -136,7 +137,7 @@ export function IndustryTalentNetworks() {
           id="industry-detail"
           role="tabpanel"
           aria-labelledby={`industry-tab-${activeIndex}`}
-          className="p-6 md:p-10"
+          className="min-w-0 p-6 md:p-10"
         >
           <div className="flex items-start gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground shadow-brand"><ActiveIcon className="size-6" /></span>
