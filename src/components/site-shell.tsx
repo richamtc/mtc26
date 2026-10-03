@@ -8,6 +8,7 @@ const nav = [
   { label: "Home", to: "/" as const },
   { label: "Why Choose Us", to: "/why-choose-us" as const },
   { label: "AI Hiring Assistant", to: "/hiring-assistant" as const },
+  { label: "Current Openings", to: "/openings" as const },
   { label: "Careers", to: "/careers" as const },
   { label: "Contact", to: "/contact" as const },
 ];
@@ -23,13 +24,13 @@ export function SiteHeader() {
   return <header className="sticky top-0 z-40 border-b border-border/70 bg-glass backdrop-blur-xl">
     <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8">
       <Brand />
-      <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
+      <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
         {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "text-primary" }} className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
       </nav>
-      <div className="hidden md:block"><Button variant="hero" asChild><Link to="/contact"><Phone />Hire talent</Link></Button></div>
-      <Button variant="ghost" size="icon" className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
+      <div className="hidden lg:block"><Button variant="hero" asChild><Link to="/contact"><Phone />Hire talent</Link></Button></div>
+      <Button variant="ghost" size="icon" className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
     </div>
-    {open && <nav aria-label="Mobile navigation" className="border-t border-border bg-background px-5 py-5 md:hidden">
+    {open && <nav aria-label="Mobile navigation" className="border-t border-border bg-background px-5 py-5 lg:hidden">
       <div className="flex flex-col gap-1">{nav.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="rounded-md px-3 py-3 font-semibold text-foreground hover:bg-muted">{item.label}</Link>)}</div>
     </nav>}
   </header>;
