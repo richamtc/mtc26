@@ -8,6 +8,7 @@ const nav = [
   { label: "Home", to: "/" as const },
   { label: "Why Choose Us", to: "/why-choose-us" as const },
   { label: "AI Hiring Assistant", to: "/hiring-assistant" as const },
+  { label: "Current Openings", to: "/openings" as const },
   { label: "Careers", to: "/careers" as const },
   { label: "Contact", to: "/contact" as const },
 ];

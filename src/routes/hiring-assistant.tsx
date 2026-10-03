@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Briefcase, CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import { Briefcase, CheckCircle2, Loader2, Sparkles, Upload } from "lucide-react";
+import { publishOpening, useIsAdmin } from "@/lib/openings";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { createHiringBrief } from "@/lib/hiring-brief.functions";
@@ -77,10 +78,31 @@ function HiringAssistant() {
           <div className="mt-6"><h4 className="font-bold text-foreground">Ideal candidate</h4><p className="mt-2 leading-7 text-muted-foreground">{brief.idealCandidate}</p></div>
           <div className="mt-6"><List title="Next steps" items={brief.nextSteps} /></div>
         </div>
-        <div className="flex flex-wrap gap-3"><Button variant="hero" size="lg" asChild><Link to="/contact">Send this brief to our team</Link></Button><Button variant="outline" size="lg" onClick={() => window.print()}>Print / save PDF</Button></div>
+        <div className="flex flex-wrap gap-3"><Button variant="hero" size="lg" asChild><Link to="/contact">Send this brief to our team</Link></Button><Button variant="outline" size="lg" onClick={() => window.print()}>Print / save PDF</Button><PublishButton brief={brief} /></div>
       </div>}
     </div>
   </section>;
+}
+
+function PublishButton({ brief }: { brief: HiringBrief }) {
+  const { isAdmin, loading } = useIsAdmin();
+  const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
+  const [err, setErr] = useState("");
+  if (loading) return null;
+  if (!isAdmin) return <Button variant="ocean" size="lg" asChild><Link to="/auth"><Upload />Team sign in to publish JD</Link></Button>;
+  if (state === "done") return <Button variant="ocean" size="lg" asChild><Link to="/openings"><CheckCircle2 />Published — view in Current Openings</Link></Button>;
+  async function publish() {
+    setState("busy"); setErr("");
+    try {
+      await publishOpening({
+        title: brief.roleTitle, industry: brief.recommendedService, location: brief.location, experience: brief.experienceLevel,
+        employment_type: brief.recommendedService, positions: brief.headcount, summary: `${brief.summary} ${brief.idealCandidate}`.trim(),
+        skills: brief.keySkills, responsibilities: brief.responsibilities,
+      });
+      setState("done");
+    } catch (e) { setErr(e instanceof Error ? e.message : "Could not publish."); setState("error"); }
+  }
+  return <><Button variant="ocean" size="lg" onClick={publish} disabled={state === "busy"}>{state === "busy" ? <Loader2 className="animate-spin" /> : <Upload />}Publish JD to Current Openings</Button>{err && <p className="w-full text-sm text-destructive">{err}</p>}</>;
 }
 
 function List({ title, items }: { title: string; items: string[] }) {
