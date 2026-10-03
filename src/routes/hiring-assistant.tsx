@@ -95,7 +95,7 @@ function PublishButton({ brief }: { brief: HiringBrief }) {
     setState("busy"); setErr("");
     try {
       await publishOpening({
-        title: brief.roleTitle, industry: brief.recommendedService, location: brief.location, experience: brief.experienceLevel,
+        title: brief.roleTitle, industry: "Open role", location: brief.location, experience: brief.experienceLevel,
         employment_type: brief.recommendedService, positions: brief.headcount, summary: `${brief.summary} ${brief.idealCandidate}`.trim(),
         skills: brief.keySkills, responsibilities: brief.responsibilities,
       });
