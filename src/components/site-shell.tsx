@@ -13,22 +13,22 @@ const nav = [
   { label: "Contact", to: "/contact" as const },
 ];
 
-export function Brand() {
+export function Brand({ logoClassName = "h-11 w-auto max-w-56 object-contain" }: { logoClassName?: string }) {
   return <Link to="/" aria-label="Myway Technical Consultants home" className="flex items-center gap-3">
-    <img src={logoAsset.url} alt="Myway Technical Consultants" className="h-11 w-auto max-w-56 object-contain" />
+    <img src={logoAsset.url} alt="Myway Technical Consultants" className={logoClassName} />
   </Link>;
 }
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  return <header className="sticky top-0 z-40 border-b border-border/70 bg-glass backdrop-blur-xl">
-    <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8">
-      <Brand />
+  return <header className="sticky top-0 z-40 border-b border-border/70 bg-card shadow-[0_2px_18px_-12px_rgba(17,17,17,0.25)]">
+    <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:h-24 lg:px-8">
+      <Brand logoClassName="h-14 w-auto max-w-64 object-contain sm:h-16 lg:h-20" />
       <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
         {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "text-primary" }} className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
       </nav>
       <div className="hidden lg:block"><Button variant="hero" asChild><Link to="/contact"><Phone />Hire talent</Link></Button></div>
-      <Button variant="ghost" size="icon" className="lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
+      <Button variant="ghost" size="icon" className="size-14 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X className="size-9" /> : <Menu className="size-9" />}</Button>
     </div>
     {open && <nav aria-label="Mobile navigation" className="border-t border-border bg-background px-5 py-5 lg:hidden">
       <div className="flex flex-col gap-1">{nav.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="rounded-md px-3 py-3 font-semibold text-foreground hover:bg-muted">{item.label}</Link>)}</div>
