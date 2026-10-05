@@ -3,6 +3,7 @@ import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/myway-logo.png.asset.json";
+import footerLogo from "@/assets/myway-logo-footer.png";
 
 const nav = [
   { label: "Home", to: "/" as const },
