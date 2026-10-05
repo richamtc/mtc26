@@ -28,7 +28,7 @@ export function SiteHeader() {
         {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "text-primary" }} className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
       </nav>
       <div className="hidden lg:block"><Button variant="hero" asChild><Link to="/contact"><Phone />Hire talent</Link></Button></div>
-      <Button variant="ghost" size="icon" className="size-14 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X className="size-9" /> : <Menu className="size-9" />}</Button>
+      <Button variant="ghost" size="icon" className="size-14 [&_svg]:size-9! lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X className="size-9" /> : <Menu className="size-9" />}</Button>
     </div>
     {open && <nav aria-label="Mobile navigation" className="border-t border-border bg-background px-5 py-5 lg:hidden">
       <div className="flex flex-col gap-1">{nav.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="rounded-md px-3 py-3 font-semibold text-foreground hover:bg-muted">{item.label}</Link>)}</div>
