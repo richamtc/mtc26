@@ -1,6 +1,6 @@
 import { IndustryTalentNetworks } from "@/components/industry-talent-networks";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, BriefcaseBusiness, SearchCheck, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, BriefcaseBusiness, SearchCheck, ShieldCheck, UserSearch, UserCheck, ClipboardList, Globe2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WorldVisual } from "@/components/world-visual";
 
@@ -15,7 +15,13 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const services = ["Executive Search", "Permanent Hiring", "Contract Staffing", "International Recruitment", "Bulk Hiring Solutions"];
+const services = [
+  { title: "Executive Search", icon: UserSearch },
+  { title: "Permanent Hiring", icon: UserCheck },
+  { title: "Contract Staffing", icon: ClipboardList },
+  { title: "International Recruitment", icon: Globe2 },
+  { title: "Bulk Hiring Solutions", icon: Users },
+];
 
 function SectionTitle({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) {
   return <div className="max-w-2xl"><p className="mb-3 text-sm font-bold uppercase text-primary">{eyebrow}</p><h2 className="text-3xl font-extrabold leading-tight text-foreground md:text-5xl">{title}</h2>{copy && <p className="mt-5 leading-7 text-muted-foreground">{copy}</p>}</div>;
@@ -41,7 +47,7 @@ function HomePage() {
 
     <IndustryTalentNetworks />
 
-    <section className="bg-ocean-soft"><div className="mx-auto max-w-7xl px-5 py-24 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionTitle eyebrow="Recruitment services" title="Built for every hiring challenge"/><p className="max-w-md text-sm leading-7 text-muted-foreground">Flexible search and staffing models for focused leadership roles, high-volume teams, and global expansion.</p></div><div className="mt-12 grid gap-4 md:grid-cols-5">{services.map((service, i) => <div key={service} className="min-h-48 rounded-md border border-glass-border bg-glass p-5 shadow-soft backdrop-blur-xl transition-transform hover:-translate-y-1"><span className="text-sm font-bold text-primary">0{i + 1}</span><h3 className="mt-12 text-xl font-bold leading-snug text-foreground">{service}</h3></div>)}</div></div></section>
+    <section className="bg-ocean-soft"><div className="mx-auto max-w-7xl px-5 py-16 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionTitle eyebrow="Recruitment services" title="Built for every hiring challenge"/><p className="max-w-md text-sm leading-7 text-muted-foreground">Flexible search and staffing models for focused leadership roles, high-volume teams, and global expansion.</p></div><ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">{services.map(({ title, icon: Icon }) => <li key={title} className="flex items-center gap-3"><Icon aria-hidden="true" className="size-6 shrink-0 text-secondary"/><span className="text-base font-semibold text-foreground">{title}</span></li>)}</ul></div></section>
 
     <section className="px-5 pb-24 lg:px-8"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-md bg-ink-soft p-8 text-primary-foreground shadow-soft md:flex-row md:items-center md:p-12"><div><p className="text-sm font-bold uppercase text-primary">Let’s build your team</p><h2 className="mt-3 max-w-2xl text-3xl font-extrabold md:text-4xl">We don’t just fill positions — we build careers and organizations.</h2></div><Button size="lg" variant="hero" asChild><Link to="/contact">Start a conversation <ArrowRight /></Link></Button></div></section>
   </>;
