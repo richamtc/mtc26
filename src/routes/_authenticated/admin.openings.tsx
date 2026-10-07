@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import { ResumeMatchDialog, openingToJd } from "@/components/resume-match";
 import { publishOpening, splitLines, useIsAdmin, type Opening } from "@/lib/openings";
 
 export const Route = createFileRoute("/_authenticated/admin/openings")({
@@ -64,10 +65,10 @@ function AdminOpenings() {
         <div><Label>Responsibilities (one per line)</Label><Textarea className="mt-2" rows={4} value={f.responsibilities} onChange={set("responsibilities")} /></div>
         <div className="flex items-center gap-4 sm:col-span-2"><Button variant="hero" type="submit">Publish opening</Button>{msg && <span className="text-sm font-semibold text-secondary">{msg}</span>}</div>
       </form>
-      <h2 className="mt-12 text-xl font-bold text-foreground">All openings</h2>
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold text-foreground">All openings</h2><ResumeMatchDialog jd="" title="Any job description" editableJd trigger={<Button variant="ocean">Match a resume to any JD</Button>} /></div>
       <div className="mt-4 grid gap-3">
         {list.data?.length === 0 && <p className="text-muted-foreground">Nothing posted yet.</p>}
-        {list.data?.map((o) => <div key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-background p-4"><div><p className="font-bold text-foreground">{o.title} {!o.is_published && <span className="ml-2 text-xs font-semibold text-muted-foreground">(hidden)</span>}</p><p className="text-sm text-muted-foreground">{o.industry} · {o.location} · {o.experience}</p></div><div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => toggle(o)}>{o.is_published ? <><EyeOff />Hide</> : <><Eye />Show</>}</Button><Button size="sm" variant="ghost" onClick={() => remove(o)} aria-label="Delete"><Trash2 /></Button></div></div>)}
+        {list.data?.map((o) => <div key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-background p-4"><div><p className="font-bold text-foreground">{o.title} {!o.is_published && <span className="ml-2 text-xs font-semibold text-muted-foreground">(hidden)</span>}</p><p className="text-sm text-muted-foreground">{o.industry} · {o.location} · {o.experience}</p></div><div className="flex gap-2"><ResumeMatchDialog jd={openingToJd(o)} title={o.title} editableJd trigger={<Button size="sm" variant="ocean">Match resume</Button>} /><Button size="sm" variant="outline" onClick={() => toggle(o)}>{o.is_published ? <><EyeOff />Hide</> : <><Eye />Show</>}</Button><Button size="sm" variant="ghost" onClick={() => remove(o)} aria-label="Delete"><Trash2 /></Button></div></div>)}
       </div>
     </div>
   </section>;
