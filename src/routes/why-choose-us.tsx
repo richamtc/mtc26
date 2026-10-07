@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Banknote, Boxes, BriefcaseBusiness, Building2, Clock, Factory, Globe2, HeartPulse, Layers, Lightbulb, Laptop, Phone, Plane, ShieldCheck, Sparkles, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/why-choose-us")({
   head: () => ({ meta: [
@@ -33,8 +34,8 @@ const reasons = [
   { icon: BriefcaseBusiness, title: "A legacy you can trust", copy: "A renowned name among contract staffing agencies, with a track record across international professionals." },
 ];
 
-function SectionTitle({ eyebrow, title, copy }: { eyebrow: string; title: string; copy?: string }) {
-  return <div className="max-w-2xl"><p className="mb-3 text-sm font-bold uppercase text-primary">{eyebrow}</p><h2 className="text-3xl font-extrabold leading-tight text-foreground md:text-5xl">{title}</h2>{copy && <p className="mt-5 leading-7 text-muted-foreground">{copy}</p>}</div>;
+function SectionTitle({ eyebrow, title, copy, onDark }: { eyebrow: string; title: string; copy?: string; onDark?: boolean }) {
+  return <div className="max-w-2xl"><p className="mb-3 text-sm font-bold uppercase text-primary">{eyebrow}</p><h2 className={cn("text-3xl font-extrabold leading-tight md:text-5xl", onDark ? "text-primary-foreground" : "text-foreground")}>{title}</h2>{copy && <p className={cn("mt-5 leading-7", onDark ? "text-primary-foreground/80" : "text-muted-foreground")}>{copy}</p>}</div>;
 }
 
 function WhyChooseUsPage() {
