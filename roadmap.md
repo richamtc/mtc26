@@ -6,4 +6,5 @@
 - [x] Current Openings page + team login + manual posting
 - [x] "Publish to Current Openings" button in AI Hiring Assistant
 - [x] Replace hiring-service boxes with compact bullets and service-specific icons
+- [x] Sector expertise band: high-contrast heading/copy, orange icons, compact industry tiles
 - [ ] "What Our Clients Say" homepage section, each review tied to an industry (needs real review text from client)
