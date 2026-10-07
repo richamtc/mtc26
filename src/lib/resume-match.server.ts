@@ -47,11 +47,12 @@ export async function matchResume(jd: string, resume: string): Promise<ResumeMat
   }
   const m = text.match(/\{[\s\S]*\}/);
   if (!m) throw new Error("Unexpected response. Please try again.");
-  const raw = JSON.parse(m[0]) as Record<string, unknown>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const raw = JSON.parse(m[0]) as any;
   const arr = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").slice(0, 8) : []);
   const score = Math.max(0, Math.min(100, Math.round(Number(raw.score) || 0)));
   const breakdown = Array.isArray(raw.breakdown)
-    ? (raw.breakdown as Record<string, unknown>[]).slice(0, 8).map((b) => ({
+    ? (raw.breakdown as any[]).slice(0, 8).map((b) => ({
         requirement: String(b.requirement ?? ""),
         status: (["Met", "Partial", "Missing"].includes(String(b.status)) ? b.status : "Partial") as "Met" | "Partial" | "Missing",
         note: String(b.note ?? ""),
