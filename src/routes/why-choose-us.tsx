@@ -35,7 +35,7 @@ const reasons = [
 ];
 
 function SectionTitle({ eyebrow, title, copy, onDark }: { eyebrow: string; title: string; copy?: string; onDark?: boolean }) {
-  return <div className="max-w-2xl"><p className="mb-3 text-sm font-bold uppercase text-primary">{eyebrow}</p><h2 className={cn("text-3xl font-extrabold leading-tight md:text-5xl", onDark ? "text-primary-foreground" : "text-foreground")}>{title}</h2>{copy && <p className={cn("mt-5 leading-7", onDark ? "text-primary-foreground/80" : "text-muted-foreground")}>{copy}</p>}</div>;
+  return <div className="max-w-2xl"><p className="mb-3 text-sm font-bold uppercase text-primary">{eyebrow}</p><h2 className={cn("text-3xl font-extrabold leading-tight md:text-5xl", onDark ? "text-primary-foreground" : "text-foreground")}>{title}</h2>{copy && <p className={cn("mt-5 leading-7", onDark ? "text-primary-foreground/90" : "text-muted-foreground")}>{copy}</p>}</div>;
 }
 
 function WhyChooseUsPage() {
