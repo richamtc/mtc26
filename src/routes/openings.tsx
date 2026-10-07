@@ -4,6 +4,7 @@ import { Briefcase, Clock, Mail, MapPin, MessageCircle, Users } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin, type Opening } from "@/lib/openings";
+import { ResumeMatchDialog, openingToJd } from "@/components/resume-match";
 
 export const Route = createFileRoute("/openings")({
   head: () => ({
@@ -54,6 +55,6 @@ export function OpeningCard({ o }: { o: Opening }) {
     {o.summary && <p className="mt-4 leading-7 text-muted-foreground">{o.summary}</p>}
     {o.skills.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{o.skills.map((s) => <span key={s} className="rounded-md bg-background/80 px-2.5 py-1 text-xs font-semibold text-foreground">{s}</span>)}</div>}
     {o.responsibilities.length > 0 && <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted-foreground">{o.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>}
-    <div className="mt-6 flex flex-wrap gap-3"><Button variant="hero" asChild><a href={`https://wa.me/917982514551?text=${msg}`} target="_blank" rel="noreferrer"><MessageCircle />Apply on WhatsApp</a></Button><Button variant="outline" asChild><a href={`mailto:mywaytechnicals@gmail.com?subject=${encodeURIComponent("Application: " + o.title)}&body=${msg}`}><Mail />Apply by email</a></Button></div>
+    <div className="mt-6 flex flex-wrap gap-3"><Button variant="hero" asChild><a href={`https://wa.me/917982514551?text=${msg}`} target="_blank" rel="noreferrer"><MessageCircle />Apply on WhatsApp</a></Button><Button variant="outline" asChild><a href={`mailto:mywaytechnicals@gmail.com?subject=${encodeURIComponent("Application: " + o.title)}&body=${msg}`}><Mail />Apply by email</a></Button><ResumeMatchDialog jd={openingToJd(o)} title={o.title} /></div>
   </article>;
 }
