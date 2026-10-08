@@ -42,12 +42,12 @@ export function SiteFooter() {
     <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
       <div><img src={footerLogo.url} alt="Myway Technical Consultants" className="h-28 w-auto object-contain md:h-36" /><p className="mt-5 max-w-sm text-sm leading-7 text-primary-foreground/70">Delivering the Right Talent, Globally — across India, the UAE, and the Middle East.</p></div>
       <div><h3 className="text-sm font-bold uppercase text-primary">Explore</h3><div className="mt-4 flex flex-col gap-3 text-sm">{nav.map((item) => <Link key={item.to} to={item.to} className="text-primary-foreground/70 hover:text-primary-foreground">{item.label}</Link>)}</div></div>
-      <div><h3 className="text-sm font-bold uppercase text-primary">Connect</h3><div className="mt-4 flex flex-col gap-3 text-sm text-primary-foreground/70"><a href="tel:+917982514551">+91 7982514551</a><a href="tel:+918743863895">+91 8743863895</a><a href="mailto:mywaytechnicals@gmail.com">mywaytechnicals@gmail.com</a></div></div>
+      <div><h3 className="text-sm font-bold uppercase text-primary">Connect</h3><div className="mt-4 flex flex-col gap-3 text-sm text-primary-foreground/70"><a href="tel:+918743863895">+91 8743863895</a><a href="mailto:mywaytechnicals@gmail.com">mywaytechnicals@gmail.com</a></div></div>
     </div>
     <div className="border-t border-primary-foreground/10 px-5 py-5 text-center text-xs text-primary-foreground/55">© 2026 Myway Technical Consultants. All rights reserved.</div>
   </footer>;
 }
 
 export function WhatsAppButton() {
-  return <a href="https://wa.me/917982514551" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp" className="pulse-soft fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-chart-2 text-primary-foreground shadow-soft transition-transform hover:-translate-y-1"><MessageCircle className="size-7" /></a>;
+  return <a href="https://wa.me/918743863895" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp" className="pulse-soft fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-chart-2 text-primary-foreground shadow-soft transition-transform hover:-translate-y-1"><MessageCircle className="size-7" /></a>;
 }
