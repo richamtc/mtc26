@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { createHiringBrief } from "@/lib/hiring-brief.functions";
 import type { HiringBrief } from "@/lib/hiring-brief.server";
+import { VoiceInput } from "@/components/voice-input";
 
 export const Route = createFileRoute("/hiring-assistant")({
   head: () => ({
@@ -51,7 +52,10 @@ function HiringAssistant() {
         <label htmlFor="needs" className="text-sm font-semibold text-foreground">Your hiring needs</label>
         <textarea id="needs" value={needs} onChange={(e) => setNeeds(e.target.value)} maxLength={3000} rows={6} placeholder="Roles, number of people, location, experience, timeline, contract or permanent…" className="mt-2 w-full rounded-md border border-input bg-background/80 p-4 text-sm leading-6 text-foreground outline-none focus:ring-2 focus:ring-ring" />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onClick={() => setNeeds(example)} className="text-sm font-semibold text-secondary hover:underline">Try an example</button>
+          <div className="flex flex-wrap items-center gap-4">
+            <VoiceInput onText={(t) => setNeeds((prev) => (prev.trim() ? `${prev.trim()}\n${t}` : t).slice(0, 3000))} />
+            <button type="button" onClick={() => setNeeds(example)} className="text-sm font-semibold text-secondary hover:underline">Try an example</button>
+          </div>
           <Button variant="hero" size="lg" type="submit" disabled={loading}>{loading ? <><Loader2 className="animate-spin" />Generating…</> : <><Sparkles />Generate brief</>}</Button>
         </div>
         {error && <p role="alert" className="mt-4 text-sm font-semibold text-destructive">{error}</p>}

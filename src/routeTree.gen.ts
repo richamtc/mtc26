@@ -17,6 +17,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HiringAssistantRouteImport } from './routes/hiring-assistant'
 import { Route as OpeningsRouteImport } from './routes/openings'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
+import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
 import { Route as AuthenticatedAdminOpeningsRouteImport } from './routes/_authenticated/admin.openings'
 
 const IndexRoute = IndexRouteImport.update({
@@ -58,6 +59,11 @@ const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
   path: '/why-choose-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
+  id: '/api/transcribe',
+  path: '/api/transcribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminOpeningsRoute =
   AuthenticatedAdminOpeningsRouteImport.update({
     id: '/admin/openings',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/hiring-assistant': typeof HiringAssistantRoute
   '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
   '/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRoutesByTo {
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/hiring-assistant': typeof HiringAssistantRoute
   '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
   '/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRoutesById {
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/hiring-assistant': typeof HiringAssistantRoute
   '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
   '/_authenticated/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRouteTypes {
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/hiring-assistant'
     | '/openings'
     | '/why-choose-us'
+    | '/api/transcribe'
     | '/admin/openings'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/hiring-assistant'
     | '/openings'
     | '/why-choose-us'
+    | '/api/transcribe'
     | '/admin/openings'
   id:
     | '__root__'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/hiring-assistant'
     | '/openings'
     | '/why-choose-us'
+    | '/api/transcribe'
     | '/_authenticated/admin/openings'
   fileRoutesById: FileRoutesById
 }
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   HiringAssistantRoute: typeof HiringAssistantRoute
   OpeningsRoute: typeof OpeningsRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
+  ApiTranscribeRoute: typeof ApiTranscribeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhyChooseUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/transcribe': {
+      id: '/api/transcribe'
+      path: '/api/transcribe'
+      fullPath: '/api/transcribe'
+      preLoaderRoute: typeof ApiTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/openings': {
       id: '/_authenticated/admin/openings'
       path: '/admin/openings'
@@ -230,6 +250,7 @@ const rootRouteChildren: RootRouteChildren = {
   HiringAssistantRoute: HiringAssistantRoute,
   OpeningsRoute: OpeningsRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
+  ApiTranscribeRoute: ApiTranscribeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
