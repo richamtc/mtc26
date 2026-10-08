@@ -14,6 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
+      job_applications: {
+        Row: {
+          age: number | null
+          city: string | null
+          country: string | null
+          created_at: string
+          current_location: string | null
+          email: string
+          experience: string | null
+          id: string
+          ip: string | null
+          job_title: string
+          message: string | null
+          name: string
+          opening_id: string | null
+          phone: string
+          region: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          age?: number | null
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          current_location?: string | null
+          email: string
+          experience?: string | null
+          id?: string
+          ip?: string | null
+          job_title: string
+          message?: string | null
+          name: string
+          opening_id?: string | null
+          phone: string
+          region?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          age?: number | null
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          current_location?: string | null
+          email?: string
+          experience?: string | null
+          id?: string
+          ip?: string | null
+          job_title?: string
+          message?: string | null
+          name?: string
+          opening_id?: string | null
+          phone?: string
+          region?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       job_openings: {
         Row: {
           created_at: string
@@ -59,6 +116,48 @@ export type Database = {
           skills?: string[]
           summary?: string
           title?: string
+        }
+        Relationships: []
+      }
+      page_visits: {
+        Row: {
+          city: string | null
+          country: string | null
+          created_at: string
+          device: string | null
+          id: string
+          ip: string | null
+          isp: string | null
+          path: string
+          referrer: string | null
+          region: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          id?: string
+          ip?: string | null
+          isp?: string | null
+          path: string
+          referrer?: string | null
+          region?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          device?: string | null
+          id?: string
+          ip?: string | null
+          isp?: string | null
+          path?: string
+          referrer?: string | null
+          region?: string | null
+          user_agent?: string | null
         }
         Relationships: []
       }
