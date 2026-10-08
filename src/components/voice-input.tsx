@@ -36,7 +36,7 @@ export function VoiceInput({ onText }: { onText: (text: string) => void }) {
     r.ondataavailable = (e) => e.data.size && chunks.push(e.data);
     r.onstop = async () => {
       cleanup();
-      const type = (r.mimeType || "audio/webm").split(";")[0].replace("video/", "audio/");
+      const type = ((r.mimeType || "audio/webm").split(";")[0] ?? "audio/webm").replace("video/", "audio/");
       const blob = new Blob(chunks, { type });
       if (!blob.size) { setState("idle"); setError("No audio was recorded."); return; }
       setState("busy");
