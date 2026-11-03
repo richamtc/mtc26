@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      hire_enquiries: {
+        Row: {
+          city: string | null
+          company: string
+          country: string | null
+          created_at: string
+          email: string
+          hiring_levels: string[]
+          id: string
+          ip: string | null
+          message: string | null
+          name: string
+          open_positions: number
+          phone: string
+          region: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          city?: string | null
+          company: string
+          country?: string | null
+          created_at?: string
+          email: string
+          hiring_levels?: string[]
+          id?: string
+          ip?: string | null
+          message?: string | null
+          name: string
+          open_positions: number
+          phone: string
+          region?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          city?: string | null
+          company?: string
+          country?: string | null
+          created_at?: string
+          email?: string
+          hiring_levels?: string[]
+          id?: string
+          ip?: string | null
+          message?: string | null
+          name?: string
+          open_positions?: number
+          phone?: string
+          region?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       job_applications: {
         Row: {
           age: number | null
