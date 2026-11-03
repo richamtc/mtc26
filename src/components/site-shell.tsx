@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, MessageCircle, Phone, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { HireTalentDialog } from "@/components/hire-talent-dialog";
 import logoAsset from "@/assets/myway-logo.png.asset.json";
 import footerLogo from "@/assets/myway-logo-footer.png.asset.json";
 
@@ -28,11 +29,12 @@ export function SiteHeader() {
       <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
         {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "text-primary" }} className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
       </nav>
-      <div className="hidden lg:block"><Button variant="hero" asChild><Link to="/contact"><Phone />Hire talent</Link></Button></div>
+      <div className="hidden lg:block"><HireTalentDialog><Button variant="hero"><Phone />Hire talent</Button></HireTalentDialog></div>
       <Button variant="ghost" size="icon" className="size-14 [&_svg]:size-9! lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X className="size-9" /> : <Menu className="size-9" />}</Button>
     </div>
     {open && <nav aria-label="Mobile navigation" className="border-t border-border bg-background px-5 py-5 lg:hidden">
       <div className="flex flex-col gap-1">{nav.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="rounded-md px-3 py-3 font-semibold text-foreground hover:bg-muted">{item.label}</Link>)}</div>
+      <div className="mt-3 border-t border-border pt-4"><HireTalentDialog><Button variant="hero" className="w-full"><Phone />Hire talent</Button></HireTalentDialog></div>
     </nav>}
   </header>;
 }
