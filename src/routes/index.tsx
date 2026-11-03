@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, BriefcaseBusiness, SearchCheck, ShieldCheck, UserSearch, UserCheck, ClipboardList, Globe2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WorldVisual } from "@/components/world-visual";
+import { HireTalentDialog } from "@/components/hire-talent-dialog";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -36,7 +37,7 @@ function HomePage() {
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-glass px-4 py-2 text-xs font-bold uppercase text-secondary shadow-soft backdrop-blur-xl"><BadgeCheck className="size-4 text-primary"/> PAN India · UAE · Middle East</div>
           <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.06] text-foreground md:text-7xl">Your Global <span className="text-primary">Recruitment</span> Partner</h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">Hiring across PAN India & Middle East · IT & Non-IT · Mid to Senior Level Experts</p>
-          <div className="mt-9 flex flex-wrap gap-3"><Button size="lg" variant="hero" asChild><Link to="/contact">Hire talent <ArrowRight /></Link></Button><Button size="lg" variant="ocean" asChild><Link to="/careers">Submit resume <BriefcaseBusiness /></Link></Button></div>
+          <div className="mt-9 flex flex-wrap gap-3"><HireTalentDialog><Button size="lg" variant="hero">Hire talent <ArrowRight /></Button></HireTalentDialog><Button size="lg" variant="ocean" asChild><Link to="/careers">Submit resume <BriefcaseBusiness /></Link></Button></div>
           <div className="mt-12 flex flex-wrap gap-8 border-t border-border pt-7"><div><strong className="block font-display text-2xl text-foreground">End-to-end</strong><span className="text-sm text-muted-foreground">Hiring support</span></div><div><strong className="block font-display text-2xl text-foreground">Cross-border</strong><span className="text-sm text-muted-foreground">Talent network</span></div><div><strong className="block font-display text-2xl text-foreground">Expert-led</strong><span className="text-sm text-muted-foreground">Screening process</span></div></div>
         </div>
         <WorldVisual />
