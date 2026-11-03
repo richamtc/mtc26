@@ -25,7 +25,7 @@ export function HireTalentDialog({ children, dialogTitle = "Hire talent" }: { ch
     const payload: HireEnquiryInput = {
       name: s("name"), company: s("company"), email: s("email"), phone: s("phone"),
       openPositions: Number(s("openPositions")), hiringLevels: [...chosen],
-      message: s("message") || undefined,
+      message: s("message"),
     };
     try {
       await submit({ data: payload });
