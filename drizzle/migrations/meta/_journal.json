@@ -15,6 +15,13 @@
       "when": 1793689536310,
       "tag": "0001_create_hire_enquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794468403693,
+      "tag": "0002_team_signup_profiles_and_invites",
+      "breakpoints": true
     }
   ]
 }
