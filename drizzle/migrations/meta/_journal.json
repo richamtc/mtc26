@@ -22,6 +22,13 @@
       "when": 1794468403693,
       "tag": "0002_team_signup_profiles_and_invites",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794738179325,
+      "tag": "0003_create_support_conversations",
+      "breakpoints": true
     }
   ]
 }

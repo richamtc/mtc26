@@ -17,7 +17,9 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HiringAssistantRouteImport } from './routes/hiring-assistant'
 import { Route as OpeningsRouteImport } from './routes/openings'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
+import { Route as ApiSupportChatRouteImport } from './routes/api/support-chat'
 import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
+import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
 import { Route as AuthenticatedAdminOpeningsRouteImport } from './routes/_authenticated/admin.openings'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,11 +61,22 @@ const WhyChooseUsRoute = WhyChooseUsRouteImport.update({
   path: '/why-choose-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSupportChatRoute = ApiSupportChatRouteImport.update({
+  id: '/api/support-chat',
+  path: '/api/support-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
   id: '/api/transcribe',
   path: '/api/transcribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminDashboardRoute =
+  AuthenticatedAdminDashboardRouteImport.update({
+    id: '/admin/dashboard',
+    path: '/admin/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminOpeningsRoute =
   AuthenticatedAdminOpeningsRouteImport.update({
     id: '/admin/openings',
@@ -79,7 +92,9 @@ export interface FileRoutesByFullPath {
   '/hiring-assistant': typeof HiringAssistantRoute
   '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/api/support-chat': typeof ApiSupportChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRoutesByTo {
@@ -90,7 +105,9 @@ export interface FileRoutesByTo {
   '/hiring-assistant': typeof HiringAssistantRoute
   '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/api/support-chat': typeof ApiSupportChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRoutesById {
@@ -103,7 +120,9 @@ export interface FileRoutesById {
   '/hiring-assistant': typeof HiringAssistantRoute
   '/openings': typeof OpeningsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
+  '/api/support-chat': typeof ApiSupportChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
+  '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/_authenticated/admin/openings': typeof AuthenticatedAdminOpeningsRoute
 }
 export interface FileRouteTypes {
@@ -116,7 +135,9 @@ export interface FileRouteTypes {
     | '/hiring-assistant'
     | '/openings'
     | '/why-choose-us'
+    | '/api/support-chat'
     | '/api/transcribe'
+    | '/admin/dashboard'
     | '/admin/openings'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -127,7 +148,9 @@ export interface FileRouteTypes {
     | '/hiring-assistant'
     | '/openings'
     | '/why-choose-us'
+    | '/api/support-chat'
     | '/api/transcribe'
+    | '/admin/dashboard'
     | '/admin/openings'
   id:
     | '__root__'
@@ -139,7 +162,9 @@ export interface FileRouteTypes {
     | '/hiring-assistant'
     | '/openings'
     | '/why-choose-us'
+    | '/api/support-chat'
     | '/api/transcribe'
+    | '/_authenticated/admin/dashboard'
     | '/_authenticated/admin/openings'
   fileRoutesById: FileRoutesById
 }
@@ -152,6 +177,7 @@ export interface RootRouteChildren {
   HiringAssistantRoute: typeof HiringAssistantRoute
   OpeningsRoute: typeof OpeningsRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
+  ApiSupportChatRoute: typeof ApiSupportChatRoute
   ApiTranscribeRoute: typeof ApiTranscribeRoute
 }
 
@@ -213,12 +239,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhyChooseUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/support-chat': {
+      id: '/api/support-chat'
+      path: '/api/support-chat'
+      fullPath: '/api/support-chat'
+      preLoaderRoute: typeof ApiSupportChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/transcribe': {
       id: '/api/transcribe'
       path: '/api/transcribe'
       fullPath: '/api/transcribe'
       preLoaderRoute: typeof ApiTranscribeRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/dashboard': {
+      id: '/_authenticated/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/openings': {
       id: '/_authenticated/admin/openings'
@@ -231,10 +271,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
   AuthenticatedAdminOpeningsRoute: typeof AuthenticatedAdminOpeningsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
   AuthenticatedAdminOpeningsRoute: AuthenticatedAdminOpeningsRoute,
 }
 
@@ -250,6 +292,7 @@ const rootRouteChildren: RootRouteChildren = {
   HiringAssistantRoute: HiringAssistantRoute,
   OpeningsRoute: OpeningsRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
+  ApiSupportChatRoute: ApiSupportChatRoute,
   ApiTranscribeRoute: ApiTranscribeRoute,
 }
 export const routeTree = rootRouteImport

@@ -233,6 +233,45 @@ export type Database = {
         }
         Relationships: []
       }
+      support_conversations: {
+        Row: {
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          created_at: string
+          handoff_note: string | null
+          id: string
+          messages: Json
+          status: string
+          updated_at: string
+          visitor_token: string
+        }
+        Insert: {
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          handoff_note?: string | null
+          id?: string
+          messages?: Json
+          status?: string
+          updated_at?: string
+          visitor_token: string
+        }
+        Update: {
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          created_at?: string
+          handoff_note?: string | null
+          id?: string
+          messages?: Json
+          status?: string
+          updated_at?: string
+          visitor_token?: string
+        }
+        Relationships: []
+      }
       team_invites: {
         Row: {
           created_at: string

@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter, SiteHeader, WhatsAppButton } from "../components/site-shell";
+import { SupportChat } from "../components/support-chat";
 
 function NotFoundComponent() {
   return (
@@ -125,6 +126,7 @@ function RootComponent() {
       <main><Outlet /></main>
       <SiteFooter />
       <WhatsAppButton />
+      <SupportChat />
     </QueryClientProvider>
   );
 }

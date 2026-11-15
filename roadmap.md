@@ -11,3 +11,5 @@
 - [ ] Add a prominent Myway Team sign-in, confirmed signup with name/mobile, and admin-controlled job-management access
 - [ ] Send new client enquiries to the user's selected Slack channel after submission
 - [ ] "What Our Clients Say" homepage section, each review tied to an industry (needs real review text from client)
+- [ ] Support chat: answers from website + openings, hands off via WhatsApp or saved request for the team
+- [ ] Admin page for mywaytechnicals@gmail.com: create/edit/delete openings, view visitors and enquiries
