@@ -8,7 +8,8 @@
 - [x] Replace hiring-service boxes with compact bullets and service-specific icons
 - [x] Sector expertise band: high-contrast heading/copy, orange icons, compact industry tiles
 - [x] Hire talent popup form (name, company, mobile, email, open positions, hiring levels) — submissions stored for the team; email to mywaytechnicals@gmail.com activates once the sender domain is verified
-- [ ] Add a prominent Myway Team sign-in, confirmed signup with name/mobile, and admin-controlled job-management access
+- [ ] Add a prominent orange Myway Team sign-in button at the top and send the confirmed admin to the Team Dashboard
+- [ ] Add invitation-only team signup with name/mobile and allow invited team members to manage openings while protecting admin-only visitor and enquiry data
 - [ ] Send new client enquiries to the user's selected Slack channel after submission
 - [ ] "What Our Clients Say" homepage section, each review tied to an industry (needs real review text from client)
 - [ ] Support chat: answers from website + openings, hands off via WhatsApp or saved request for the team

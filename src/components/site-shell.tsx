@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Menu, MessageCircle, Phone, Users, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { HireTalentDialog } from "@/components/hire-talent-dialog";
+import { useIsAdmin } from "@/lib/openings";
 import logoAsset from "@/assets/myway-logo.png.asset.json";
 import footerLogo from "@/assets/myway-logo-footer.png.asset.json";
 
@@ -23,18 +24,22 @@ export function Brand({ logoClassName = "h-11 w-auto max-w-56 object-contain" }:
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { isAdmin, isTeam } = useIsAdmin();
+  const teamHref = isTeam ? (isAdmin ? "/admin/dashboard" : "/admin/openings") : "/auth";
+  const teamLabel = isTeam ? (isAdmin ? "Team Dashboard" : "Manage Openings") : "Team Sign In";
   return <header className="sticky top-0 z-40 border-b border-border/70 bg-card shadow-[0_2px_18px_-12px_rgba(17,17,17,0.25)]">
     <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:h-24 lg:px-8">
-      <Brand logoClassName="h-14 w-auto max-w-64 object-contain sm:h-16 lg:h-20" />
+      <Brand logoClassName="h-12 w-auto max-w-[46vw] object-contain sm:h-14 sm:max-w-64 lg:h-20" />
       <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
         {nav.map((item) => <Link key={item.to} to={item.to} activeProps={{ className: "text-primary" }} className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground">{item.label}</Link>)}
       </nav>
-      <div className="hidden lg:block"><HireTalentDialog><Button variant="hero"><Phone />Hire talent</Button></HireTalentDialog></div>
+      <div className="hidden items-center gap-2 lg:flex"><Button variant="hero" size="sm" asChild><Link to={teamHref}><Users />{teamLabel}</Link></Button><HireTalentDialog><Button variant="ocean" size="sm"><Phone />Hire talent</Button></HireTalentDialog></div>
+      <div className="mr-1 lg:hidden"><Button variant="hero" size="sm" asChild><Link to={teamHref} aria-label={teamLabel} title={teamLabel}><Users /><span className="hidden min-[420px]:inline">{isTeam ? (isAdmin ? "Dashboard" : "Openings") : "Team Sign In"}</span><span className="min-[420px]:hidden">Team</span></Link></Button></div>
       <Button variant="ghost" size="icon" className="size-14 [&_svg]:size-9! lg:hidden" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? <X className="size-9" /> : <Menu className="size-9" />}</Button>
     </div>
     {open && <nav aria-label="Mobile navigation" className="border-t border-border bg-background px-5 py-5 lg:hidden">
       <div className="flex flex-col gap-1">{nav.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="rounded-md px-3 py-3 font-semibold text-foreground hover:bg-muted">{item.label}</Link>)}</div>
-      <div className="mt-3 border-t border-border pt-4"><HireTalentDialog><Button variant="hero" className="w-full"><Phone />Hire talent</Button></HireTalentDialog></div>
+      <div className="mt-3 grid gap-2 border-t border-border pt-4"><Button variant="hero" asChild><Link to={teamHref} onClick={() => setOpen(false)}><Users />{teamLabel}</Link></Button><HireTalentDialog><Button variant="ocean" className="w-full"><Phone />Hire talent</Button></HireTalentDialog></div>
     </nav>}
   </header>;
 }

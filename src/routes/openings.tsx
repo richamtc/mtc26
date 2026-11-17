@@ -22,7 +22,7 @@ export const Route = createFileRoute("/openings")({
 });
 
 function OpeningsPage() {
-  const { isAdmin } = useIsAdmin();
+  const { isTeam } = useIsAdmin();
   const { data, isLoading, error } = useQuery({
     queryKey: ["openings", "public"],
     queryFn: async () => {
@@ -36,7 +36,7 @@ function OpeningsPage() {
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div><p className="text-sm font-bold uppercase text-primary">We're hiring for our clients</p><h1 className="mt-3 text-4xl font-extrabold text-foreground md:text-5xl">Current Openings</h1><p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">Live requirements across India, the UAE, the Middle East and Tanzania. Found a fit? Apply in one tap.</p></div>
-        {isAdmin && <Button variant="hero" asChild><Link to="/admin/openings">Manage openings</Link></Button>}
+        {isTeam && <Button variant="hero" asChild><Link to="/admin/openings">Manage openings</Link></Button>}
       </div>
       <div className="mt-10 grid gap-5">
         {isLoading && <p className="text-muted-foreground">Loading openings…</p>}

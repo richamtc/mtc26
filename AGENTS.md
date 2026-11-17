@@ -9,4 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Team posting: first account created becomes admin; jobs stored in job_openings with admin-only write rules.
+- Team access: the first account becomes admin; invited team-role users can manage job openings, while visitor, applicant, enquiry, support-chat, and invite data remains admin-only to prevent unnecessary access.

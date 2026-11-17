@@ -1,16 +1,26 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/lib/openings";
 
 export const Route = createFileRoute("/_authenticated/admin/dashboard")({
-  head: () => ({ meta: [{ title: "Team Dashboard — Myway" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Team Dashboard — Myway Technical Consultants" },
+    { name: "description", content: "Private Myway administrator dashboard for enquiries, applications, visitors, and support requests." },
+    { property: "og:title", content: "Team Dashboard — Myway" },
+    { property: "og:description", content: "Private team access to recruitment enquiries and website activity." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: Dashboard,
 });
 
-type Tab = "visitors" | "enquiries" | "applications" | "support";
+type Tab = "visitors" | "enquiries" | "applications" | "support" | "team";
 const fmt = (d: string) => new Date(d).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 const loc = (r: { city?: string | null; region?: string | null; country?: string | null }) => [r.city, r.region, r.country].filter(Boolean).join(", ") || "—";
 
@@ -35,20 +45,66 @@ function Table({ head, rows }: { head: string[]; rows: (string | number | null |
 
 function Dashboard() {
   const { isAdmin, loading } = useIsAdmin();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [tab, setTab] = useState<Tab>("enquiries");
   const visits = useRows<any>("page_visits", isAdmin && tab === "visitors");
   const enquiries = useRows<any>("hire_enquiries", isAdmin && tab === "enquiries");
   const apps = useRows<any>("job_applications", isAdmin && tab === "applications");
   const support = useRows<any>("support_conversations", isAdmin && tab === "support");
+  const invites = useQuery({
+    queryKey: ["admin", "team-invites"],
+    enabled: isAdmin && tab === "team",
+    queryFn: async () => {
+      const { data, error } = await supabase.from("team_invites").select("id, email, created_at").order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+  });
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteMessage, setInviteMessage] = useState("");
+  const [inviteBusy, setInviteBusy] = useState(false);
   const [openChat, setOpenChat] = useState<string | null>(null);
+
+  async function addInvite(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setInviteMessage("");
+    setInviteBusy(true);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Please sign in again to invite a teammate.");
+      const { error } = await supabase.from("team_invites").insert({ email: inviteEmail.trim().toLowerCase(), invited_by: user.id });
+      if (error) throw error;
+      setInviteEmail("");
+      setInviteMessage("Invitation added. The teammate can now create an account with this email and confirm it from their inbox.");
+      await queryClient.invalidateQueries({ queryKey: ["admin", "team-invites"] });
+    } catch (error) {
+      setInviteMessage(error instanceof Error && error.message.includes("duplicate") ? "This email already has a pending invitation." : "Could not add this invitation. Please check the email and try again.");
+    } finally {
+      setInviteBusy(false);
+    }
+  }
+
+  async function removeInvite(id: string) {
+    const { error } = await supabase.from("team_invites").delete().eq("id", id);
+    if (error) setInviteMessage("Could not remove this invitation.");
+    else await queryClient.invalidateQueries({ queryKey: ["admin", "team-invites"] });
+  }
+
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
 
   if (loading) return <p className="p-10 text-center text-muted-foreground">Loading…</p>;
   if (!isAdmin) return <section className="px-5 py-20 text-center"><h1 className="text-2xl font-bold text-foreground">Team access only</h1></section>;
 
-  const tabs: [Tab, string][] = [["enquiries", "Hire enquiries"], ["applications", "Job applications"], ["visitors", "Visitors"], ["support", "Support chats"]];
+  const tabs: [Tab, string][] = [["enquiries", "Hire enquiries"], ["applications", "Job applications"], ["visitors", "Visitors"], ["support", "Support chats"], ["team", "Team access"]];
   return <section className="bg-ocean-soft px-5 py-14 lg:px-8">
     <div className="mx-auto max-w-7xl">
-      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-3xl font-extrabold text-foreground">Team Dashboard</h1><Button variant="hero" asChild><Link to="/admin/openings">Manage openings</Link></Button></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-3xl font-extrabold text-foreground">Team Dashboard</h1><div className="flex flex-wrap gap-2"><Button variant="hero" asChild><Link to="/admin/openings">Manage openings</Link></Button><Button variant="outline" onClick={signOut}>Sign out</Button></div></div>
       <div className="mt-6 flex flex-wrap gap-2">{tabs.map(([k, l]) => <Button key={k} variant={tab === k ? "ocean" : "outline"} onClick={() => setTab(k)}>{l}</Button>)}</div>
       {tab === "enquiries" && <Table head={["Date", "Name", "Company", "Phone", "Email", "Positions", "Levels", "Message", "Location (IP)"]}
         rows={(enquiries.data ?? []).map((r) => [fmt(r.created_at), r.name, r.company, r.phone, r.email, r.open_positions, (r.hiring_levels ?? []).join(", "), r.message, loc(r)])} />}
@@ -66,6 +122,22 @@ function Dashboard() {
           </div>
           {openChat === c.id && <div className="mt-3 space-y-2 text-sm">{(c.messages ?? []).map((m: any, i: number) => <p key={i} className={m.role === "user" ? "font-semibold text-foreground" : "text-muted-foreground"}>{m.role === "user" ? "Visitor: " : "Assistant: "}{String(m.content).replace("[[HANDOFF]]", "")}</p>)}</div>}
         </div>)}
+      </div>}
+      {tab === "team" && <div className="mt-8 max-w-2xl">
+        <h2 className="text-xl font-bold text-foreground">Invite a teammate</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Invited teammates can manage job openings. Visitor, applicant, enquiry, and support details stay administrator-only.</p>
+        <form onSubmit={addInvite} className="mt-5 flex flex-wrap items-end gap-3 rounded-md border border-border bg-background p-4">
+          <div className="min-w-56 flex-1"><Label htmlFor="invite-email">Work email</Label><Input id="invite-email" type="email" required maxLength={200} value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} className="mt-2" placeholder="teammate@company.com" /></div>
+          <Button type="submit" variant="hero" disabled={inviteBusy}>{inviteBusy ? "Adding…" : "Add invitation"}</Button>
+        </form>
+        {inviteMessage && <p role="status" className="mt-3 text-sm font-semibold text-secondary">{inviteMessage}</p>}
+        <h3 className="mt-8 font-bold text-foreground">Pending invitations</h3>
+        {invites.isLoading && <p className="mt-3 text-sm text-muted-foreground">Loading invitations…</p>}
+        {invites.error && <p role="alert" className="mt-3 text-sm text-destructive">Could not load invitations.</p>}
+        {!invites.isLoading && !invites.error && invites.data?.length === 0 && <p className="mt-3 text-sm text-muted-foreground">No pending invitations.</p>}
+        <ul className="mt-3 divide-y divide-border border-y border-border">
+          {invites.data?.map((invite) => <li key={invite.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><span><span className="block font-semibold text-foreground">{invite.email}</span><span className="text-xs text-muted-foreground">Added {fmt(invite.created_at)}</span></span><Button type="button" size="sm" variant="outline" onClick={() => removeInvite(invite.id)}>Remove</Button></li>)}
+        </ul>
       </div>}
     </div>
   </section>;

@@ -26,15 +26,18 @@ export async function publishOpening(o: NewOpening) {
 
 /** Session-aware admin check for showing team-only controls (database rules enforce real access). */
 export function useIsAdmin() {
-  const [state, setState] = useState<{ loading: boolean; isAdmin: boolean; signedIn: boolean }>({ loading: true, isAdmin: false, signedIn: false });
+  const [state, setState] = useState<{ loading: boolean; isAdmin: boolean; isTeam: boolean; signedIn: boolean }>({ loading: true, isAdmin: false, isTeam: false, signedIn: false });
   useEffect(() => {
     let active = true;
     async function check() {
       const { data } = await supabase.auth.getUser();
       const user = data.user;
-      if (!user) { if (active) setState({ loading: false, isAdmin: false, signedIn: false }); return; }
-      const { data: ok } = await supabase.rpc("has_role", { _user_id: user.id, _role: "admin" });
-      if (active) setState({ loading: false, isAdmin: !!ok, signedIn: true });
+      if (!user) { if (active) setState({ loading: false, isAdmin: false, isTeam: false, signedIn: false }); return; }
+      const [{ data: admin }, { data: member }] = await Promise.all([
+        supabase.rpc("has_role", { _user_id: user.id, _role: "admin" }),
+        supabase.rpc("has_role", { _user_id: user.id, _role: "user" }),
+      ]);
+      if (active) setState({ loading: false, isAdmin: !!admin, isTeam: !!admin || !!member, signedIn: true });
     }
     check();
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {

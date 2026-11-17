@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/admin/openings")({
 const empty = { title: "", industry: "", location: "", experience: "", employment_type: "Permanent", positions: "1", summary: "", skills: "", responsibilities: "" };
 
 function AdminOpenings() {
-  const { isAdmin, loading } = useIsAdmin();
+  const { isAdmin, isTeam, loading } = useIsAdmin();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [f, setF] = useState(empty);
@@ -26,7 +26,7 @@ function AdminOpenings() {
   const [editId, setEditId] = useState<string | null>(null);
   const list = useQuery({
     queryKey: ["openings", "admin"],
-    enabled: isAdmin,
+    enabled: isTeam,
     queryFn: async () => {
       const { data, error } = await supabase.from("job_openings").select("*").order("created_at", { ascending: false });
       if (error) throw error;
@@ -57,12 +57,12 @@ function AdminOpenings() {
   async function signOut() { await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); navigate({ to: "/auth", replace: true }); }
 
   if (loading) return <p className="p-10 text-center text-muted-foreground">Loading…</p>;
-  if (!isAdmin) return <section className="px-5 py-20 text-center"><h1 className="text-2xl font-bold text-foreground">Team access only</h1><p className="mt-2 text-muted-foreground">This account doesn't have permission to manage openings.</p><Button className="mt-6" variant="outline" onClick={signOut}><LogOut />Sign out</Button></section>;
+  if (!isTeam) return <section className="px-5 py-20 text-center"><h1 className="text-2xl font-bold text-foreground">Team access only</h1><p className="mt-2 text-muted-foreground">This account doesn't have permission to manage openings.</p><Button className="mt-6" variant="outline" onClick={signOut}><LogOut />Sign out</Button></section>;
 
   const set = (k: keyof typeof empty) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
   return <section className="bg-ocean-soft px-5 py-14 lg:px-8">
     <div className="mx-auto max-w-5xl">
-      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-3xl font-extrabold text-foreground">Manage Current Openings</h1><div className="flex gap-2"><Button variant="ocean" asChild><Link to="/admin/dashboard"><LayoutDashboard />Visitors & enquiries</Link></Button><Button variant="outline" asChild><Link to="/openings">View public page</Link></Button><Button variant="ghost" onClick={signOut}><LogOut />Sign out</Button></div></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-3xl font-extrabold text-foreground">Manage Current Openings</h1><div className="flex gap-2">{isAdmin && <Button variant="ocean" asChild><Link to="/admin/dashboard"><LayoutDashboard />Team Dashboard</Link></Button>}<Button variant="outline" asChild><Link to="/openings">View public page</Link></Button><Button variant="ghost" onClick={signOut}><LogOut />Sign out</Button></div></div>
       <form onSubmit={submit} className="mt-8 grid gap-4 rounded-md border border-glass-border bg-glass p-6 shadow-soft backdrop-blur-xl sm:grid-cols-2">
         <h2 className="text-xl font-bold text-foreground sm:col-span-2">{editId ? "Edit opening" : "Post a new requirement"}</h2>
         <div className="sm:col-span-2"><Label>Job title</Label><Input required className="mt-2" value={f.title} onChange={set("title")} placeholder="e.g. Plant Manager" /></div>

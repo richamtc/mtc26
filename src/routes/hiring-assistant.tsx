@@ -89,11 +89,11 @@ function HiringAssistant() {
 }
 
 function PublishButton({ brief }: { brief: HiringBrief }) {
-  const { isAdmin, loading } = useIsAdmin();
+  const { isTeam, loading } = useIsAdmin();
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   const [err, setErr] = useState("");
   if (loading) return null;
-  if (!isAdmin) return <Button variant="ocean" size="lg" asChild><Link to="/auth"><Upload />Team sign in to publish JD</Link></Button>;
+  if (!isTeam) return <Button variant="ocean" size="lg" asChild><Link to="/auth"><Upload />Team sign in to publish JD</Link></Button>;
   if (state === "done") return <Button variant="ocean" size="lg" asChild><Link to="/openings"><CheckCircle2 />Published — view in Current Openings</Link></Button>;
   async function publish() {
     setState("busy"); setErr("");
