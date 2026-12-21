@@ -300,6 +300,49 @@ export type Database = {
         }
         Relationships: []
       }
+      testimonials: {
+        Row: {
+          client_name: string
+          company_name: string
+          created_at: string
+          display_order: number
+          id: string
+          industry: string
+          is_template: boolean
+          permission_to_publish: boolean
+          quote: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_name: string
+          company_name: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          industry: string
+          is_template?: boolean
+          permission_to_publish?: boolean
+          quote: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          client_name?: string
+          company_name?: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          industry?: string
+          is_template?: boolean
+          permission_to_publish?: boolean
+          quote?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
