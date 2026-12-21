@@ -31,6 +31,7 @@ export type Database = {
           region: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           company: string
@@ -84,6 +85,7 @@ export type Database = {
           region: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           city?: string | null
@@ -138,6 +140,7 @@ export type Database = {
           summary: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -184,6 +187,7 @@ export type Database = {
           region: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -219,6 +223,7 @@ export type Database = {
           id: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -241,11 +246,12 @@ export type Database = {
           created_at: string
           handoff_note: string | null
           id: string
-          messages: Json
+          messages: NonNullable<Json>
           status: string
           updated_at: string
           visitor_token: string
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string | null
           contact_name?: string | null
@@ -253,7 +259,7 @@ export type Database = {
           created_at?: string
           handoff_note?: string | null
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           status?: string
           updated_at?: string
           visitor_token: string
@@ -265,7 +271,7 @@ export type Database = {
           created_at?: string
           handoff_note?: string | null
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           status?: string
           updated_at?: string
           visitor_token?: string
@@ -279,6 +285,7 @@ export type Database = {
           id: string
           invited_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -299,6 +306,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
