@@ -119,21 +119,22 @@ function TestimonialSubmission({ className = "" }: { className?: string }) {
     setState("busy");
     const formData = new FormData(event.currentTarget);
     const value = (key: string) => String(formData.get(key) ?? "").trim();
-    const { error } = await supabase.from("testimonials").insert({
-      client_name: value("client_name"),
-      company_name: value("company_name"),
-      industry: value("industry"),
-      quote: value("quote"),
-      permission_to_publish: consent,
-      status: "pending",
-      is_template: false,
-    });
-    if (error) {
+    try {
+      const { error } = await supabase.from("testimonials").insert({
+        client_name: value("client_name"),
+        company_name: value("company_name"),
+        industry: value("industry"),
+        quote: value("quote"),
+        permission_to_publish: consent,
+        status: "pending",
+        is_template: false,
+      });
+      if (error) throw error;
+      setState("done");
+    } catch {
       setErrorMessage("We couldn’t submit your testimonial. Please check the details and try again.");
       setState("idle");
-      return;
     }
-    setState("done");
   }
 
   function close(nextOpen: boolean) {

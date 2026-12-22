@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, BriefcaseBusiness, SearchCheck, ShieldCheck, Us
 import { Button } from "@/components/ui/button";
 import { WorldVisual } from "@/components/world-visual";
 import { HireTalentDialog } from "@/components/hire-talent-dialog";
+import { TestimonialsSection } from "@/components/testimonials";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -47,6 +48,8 @@ function HomePage() {
     <section className="bg-ocean-soft"><div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 md:grid-cols-[1fr_1.2fr] lg:px-8"><div className="max-w-2xl"><p className="mb-3 text-sm font-bold uppercase text-primary">Our approach</p><h2 className="text-3xl font-extrabold leading-tight text-ink-soft md:text-5xl">The right fit. Without the noise.</h2></div><div><p className="text-lg leading-8 text-muted-foreground">We provide end-to-end manpower solutions across industries, helping organizations find the right talent efficiently with a strong database and expert screening process.</p><div className="mt-7 grid gap-4 text-foreground/80 sm:grid-cols-2"><div className="flex gap-3"><SearchCheck className="mt-1 shrink-0 text-primary"/><span>Focused shortlist, aligned to every role</span></div><div className="flex gap-3"><ShieldCheck className="mt-1 shrink-0 text-secondary"/><span>Thorough, expert-led candidate screening</span></div></div></div></div></section>
 
     <IndustryTalentNetworks />
+
+    <TestimonialsSection />
 
     <section className="bg-ocean-soft"><div className="mx-auto max-w-7xl px-5 py-16 lg:px-8"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionTitle eyebrow="Recruitment services" title="Built for every hiring challenge"/><p className="max-w-md text-sm leading-7 text-muted-foreground">Flexible search and staffing models for focused leadership roles, high-volume teams, and global expansion.</p></div><ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">{services.map(({ title, icon: Icon }) => <li key={title} className="flex items-center gap-3"><Icon aria-hidden="true" className="size-6 shrink-0 text-secondary"/><span className="text-base font-semibold text-foreground">{title}</span></li>)}</ul></div></section>
 
