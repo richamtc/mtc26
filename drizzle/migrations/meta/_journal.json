@@ -50,6 +50,13 @@
       "when": 1797836020207,
       "tag": "0006_require_testimonial_publish_consent",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797919255302,
+      "tag": "0007_restrict_public_hire_enquiry_writes",
+      "breakpoints": true
     }
   ]
 }
