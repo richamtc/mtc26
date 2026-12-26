@@ -76,7 +76,7 @@ export function TestimonialsSection() {
                 {[0, 1, 2, 3, 4].map((star) => <Star key={star} className="size-4 fill-current" aria-hidden="true" />)}
               </div>
               <Quote className="absolute right-8 top-8 size-12 text-primary/10 md:size-16" aria-hidden="true" />
-              <blockquote className="relative mt-6 max-w-4xl font-display text-xl font-semibold leading-relaxed text-foreground md:text-3xl">“{active.quote}”</blockquote>
+              <blockquote className="relative mt-6 max-w-4xl font-display text-lg font-semibold leading-8 text-foreground md:text-xl md:leading-9">{active.quote}</blockquote>
               <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-lg font-extrabold text-foreground">{active.client_name}</p>
