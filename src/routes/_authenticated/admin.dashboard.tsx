@@ -138,8 +138,8 @@ function Dashboard() {
       permission_to_publish: testimonialPermission,
     };
     const result = editingTestimonialId
-      ? await supabase.from("testimonials").update(values).eq("id", editingTestimonialId)
-      : await supabase.from("testimonials").insert({ ...values, status: "draft" });
+      ? await supabase.from("testimonials").update(values).eq("id", editingTestimonialId).select("id").single()
+      : await supabase.from("testimonials").insert({ ...values, status: "draft" }).select("id").single();
     setTestimonialBusy(false);
     if (result.error) {
       setTestimonialMessage("Could not save this testimonial. Please review it and try again.");

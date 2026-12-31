@@ -15,6 +15,7 @@ type PublicTestimonial = Pick<Database["public"]["Tables"]["testimonials"]["Row"
 export function TestimonialsSection() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const testimonials = useQuery({
     queryKey: ["testimonials", "published"],
     queryFn: async () => {
@@ -46,22 +47,33 @@ export function TestimonialsSection() {
     if (index >= items.length) setIndex(0);
   }, [index, items.length]);
 
+  useEffect(() => {
+    setExpanded(false);
+  }, [index]);
+
   const active = items[index];
+  const quote = active ? active.quote.trim() : "";
+  const displayQuote = quote.startsWith('"') && quote.endsWith('"')
+    ? quote.slice(1, -1)
+    : quote.startsWith("“") && quote.endsWith("”")
+      ? quote.slice(1, -1)
+      : quote;
+  const hasLongQuote = displayQuote.length > 300;
 
   return (
-    <section className="relative overflow-hidden bg-background px-5 py-20 lg:px-8" aria-labelledby="testimonials-heading">
+    <section className="relative overflow-hidden bg-background px-5 py-14 md:py-16 lg:px-8" aria-labelledby="testimonials-heading">
       <div className="pointer-events-none absolute -right-20 top-8 size-72 rounded-full bg-brand-soft/60 blur-3xl" />
       <div className="relative mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="mb-3 text-sm font-bold uppercase text-primary">Client voices</p>
-            <h2 id="testimonials-heading" className="text-3xl font-extrabold leading-tight text-foreground md:text-5xl">Built on trust. Shared by our clients.</h2>
-            <p className="mt-5 max-w-xl leading-7 text-muted-foreground">Thoughtful partnerships begin with listening. Read feedback shared by the people we work with.</p>
+            <h2 id="testimonials-heading" className="text-3xl font-extrabold leading-tight text-foreground md:text-4xl">Built on trust. Shared by our clients.</h2>
+            <p className="mt-4 max-w-xl leading-7 text-muted-foreground">Thoughtful partnerships begin with listening. Read feedback shared by the people we work with.</p>
           </div>
-          <TestimonialSubmission />
+          <TestimonialSubmission className="self-start md:self-auto" />
         </div>
 
-        <div className="mt-10">
+        <div className="mt-8">
           {testimonials.isLoading ? (
             <div className="rounded-md border border-border bg-card p-10 text-center text-muted-foreground">Loading client testimonials…</div>
           ) : testimonials.error ? (
@@ -70,21 +82,22 @@ export function TestimonialsSection() {
               <Button variant="outline" className="mt-4" onClick={() => void testimonials.refetch()}>Try again</Button>
             </div>
           ) : active ? (
-            <article className="relative mx-auto max-w-5xl overflow-hidden rounded-md border border-border bg-card p-7 shadow-soft md:p-12" aria-live="polite">
+            <article className="relative mx-auto max-w-4xl overflow-hidden rounded-md border border-border bg-card p-6 shadow-soft md:p-9" aria-live="polite">
               <div className="absolute inset-y-0 left-0 w-1.5 bg-primary" />
               <div className="flex items-center gap-1 text-primary" aria-label="Client testimonial">
                 {[0, 1, 2, 3, 4].map((star) => <Star key={star} className="size-4 fill-current" aria-hidden="true" />)}
               </div>
-              <Quote className="absolute right-8 top-8 size-12 text-primary/10 md:size-16" aria-hidden="true" />
-              <blockquote className="relative mt-6 max-w-4xl font-display text-lg font-semibold leading-8 text-foreground md:text-xl md:leading-9">{active.quote}</blockquote>
-              <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-end sm:justify-between">
+              <Quote className="absolute right-6 top-6 size-10 text-primary/10 md:right-8 md:top-8 md:size-12" aria-hidden="true" />
+              <blockquote className={`relative mt-5 max-w-3xl font-display text-lg font-semibold leading-8 text-foreground md:text-xl md:leading-9 ${hasLongQuote && !expanded ? "line-clamp-5" : ""}`}>{displayQuote}</blockquote>
+              {hasLongQuote && <Button variant="link" size="sm" className="mt-2 h-auto px-0 text-secondary" onClick={() => setExpanded((value) => !value)}>{expanded ? "Show less" : "Read full testimonial"}</Button>}
+              <div className="mt-6 flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-lg font-extrabold text-foreground">{active.client_name}</p>
                   <p className="mt-1 text-sm font-medium text-muted-foreground">{active.company_name}</p>
                 </div>
                 <span className="w-fit rounded-full bg-ocean-soft px-4 py-2 text-xs font-bold uppercase tracking-wide text-secondary">{active.industry}</span>
               </div>
-              {items.length > 1 && <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+              {items.length > 1 && <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                 <p className="text-sm font-semibold text-muted-foreground">{index + 1} of {items.length}</p>
                 <div className="flex items-center gap-2">
                   <Button variant="outline" size="icon" aria-label="Previous testimonial" onClick={() => { setPlaying(false); setIndex((index + items.length - 1) % items.length); }}><ChevronLeft /></Button>

@@ -12,6 +12,7 @@
 - [ ] Add invitation-only team signup with name/mobile and allow invited team members to manage openings while protecting admin-only visitor and enquiry data
 - [ ] Send new client enquiries to the user's selected Slack channel after submission
 - [x] Admin-reviewed testimonials below the industry explorer, with visitor submissions and seven clearly marked sample drafts
+- [x] Keep the homepage client-voices section compact and visually aligned with the rest of the site
 - [ ] Replace the seven fictional testimonial drafts with genuine, client-approved reviews before publishing them
 - [ ] Support chat: answers from website + openings, hands off via WhatsApp or saved request for the team
 - [ ] Admin page for mywaytechnicals@gmail.com: create/edit/delete openings, view visitors and enquiries
