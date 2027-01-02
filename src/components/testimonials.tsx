@@ -88,7 +88,7 @@ export function TestimonialsSection() {
                 {[0, 1, 2, 3, 4].map((star) => <Star key={star} className="size-4 fill-current" aria-hidden="true" />)}
               </div>
               <Quote className="absolute right-6 top-6 size-10 text-primary/10 md:right-8 md:top-8 md:size-12" aria-hidden="true" />
-              <blockquote className={`relative mt-5 max-w-3xl font-display text-lg font-semibold leading-8 text-foreground md:text-xl md:leading-9 ${hasLongQuote && !expanded ? "line-clamp-5" : ""}`}>{displayQuote}</blockquote>
+              <blockquote className={`relative mt-5 max-w-3xl pr-28 font-display text-lg font-semibold leading-8 text-foreground sm:pr-0 md:text-xl md:leading-9 ${hasLongQuote && !expanded ? "line-clamp-4 sm:line-clamp-5" : ""}`}>{displayQuote}</blockquote>
               {hasLongQuote && <Button variant="link" size="sm" className="mt-2 h-auto px-0 text-secondary" onClick={() => setExpanded((value) => !value)}>{expanded ? "Show less" : "Read full testimonial"}</Button>}
               <div className="mt-6 flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-end sm:justify-between">
                 <div>
